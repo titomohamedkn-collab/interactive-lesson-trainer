@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интерактивный тренажёр</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #eef3f8;
+  margin: 0;
+  padding: 20px;
+  text-align: center;
+}
+.container {
+  max-width: 650px;
+  margin: auto;
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 4px 15px #0002;
+}
+h1 { color: #174b78; }
+button {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 10px;
+  background: #1769aa;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+button:hover { background: #0d4777; }
+#feedback { font-weight: bold; margin: 15px; }
+#next { background: #16834a; display: none; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🏃 Тренажёр по физической культуре</h1>
+<h3>Тема: Лёгкая атлетика</h3>
+<p>Выберите правильный ответ на каждый вопрос.</p>
+<h2 id="question"></h2>
+<div id="answers"></div>
+<p id="feedback"></p>
+<p id="progress"></p>
+<button id="next" onclick="nextQuestion()">Следующий вопрос</button>
+<div id="result"></div>
+</div>
+
+<script>
+const questions = [
+{
+q: "Что такое разминка?",
+a: ["Подготовка организма к нагрузке", "Отдых после тренировки", "Соревнование"],
+correct: 0
+},
+{
+q: "Какой вид спорта относится к лёгкой атлетике?",
+a: ["Плавание", "Бег", "Баскетбол"],
+correct: 1
+},
+{
+q: "Что необходимо делать перед бегом?",
+a: ["Сразу начинать спринт", "Выполнить разминку", "Лечь отдыхать"],
+correct: 1
+},
+{
+q: "Какая дистанция является спринтерской?",
+a: ["100 метров", "5000 метров", "Марафон"],
+correct: 0
+},
+{
+q: "Что развивает бег?",
+a: ["Выносливость и скорость", "Только гибкость", "Только силу рук"],
+correct: 0
+}
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function showQuestion() {
+answered = false;
+document.getElementById("feedback").textContent = "";
+document.getElementById("next").style.display = "none";
+document.getElementById("result").textContent = "";
+document.getElementById("question").textContent = questions[current].q;
+document.getElementById("progress").textContent =
+"Вопрос " + (current + 1) + " из " + questions.length;
+
+const area = document.getElementById("answers");
+area.innerHTML = "";
+
+questions[current].a.forEach((answer, index) => {
+const button = document.createElement("button");
+button.textContent = answer;
+button.onclick = () => checkAnswer(index, button);
+area.appendChild(button);
+});
+}
+
+function checkAnswer(index, button) {
+if (answered) return;
+answered = true;
+
+if (index === questions[current].correct) {
+score++;
+document.getElementById("feedback").textContent = "✅ Правильно!";
+document.getElementById("feedback").style.color = "green";
+} else {
+document.getElementById("feedback").textContent =
+"❌ Неправильно. Попробуйте запомнить правильный ответ.";
+document.getElementById("feedback").style.color = "red";
+}
+document.getElementById("next").style.display = "block";
+}
+
+function nextQuestion() {
+current++;
+if (current < questions.length) {
+showQuestion();
+} else {
+document.getElementById("question").textContent = "Тренажёр завершён!";
+document.getElementById("answers").innerHTML = "";
+document.getElementById("feedback").textContent = "";
+document.getElementById("progress").textContent = "";
+document.getElementById("next").style.display = "none";
+document.getElementById("result").innerHTML =
+"Ваш результат: " + score + " из " + questions.length +
+"<br><br>Спасибо за участие!";
+}
+}
+
+showQuestion();
+</script>
+</body>
+</html>
